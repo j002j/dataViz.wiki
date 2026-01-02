@@ -25,6 +25,9 @@ _The Solution: Lifecycle Encapsulation_
 2. bind:this: Instead of searching the DOM for an ID (like the demo does with JS), we used Svelte’s bind:this={containerElement} to pass the specific element directly to the engine.
 3. Memory Management: For performance and stability, we implemented the "Unmount" pattern. By returning a function inside onMount, we call graph.destroy() when the user leaves the page. This prevents "memory leaks" (where the engine keeps running in the background), ensuring the GPU is cleared during navigation.
 
+_current bugs when displaying the demo:_
+the graph floats to the upper with (assuming its the (0,0)). this is bypassed by positioning the camera view. It is still no ideal and visually Perfect solution (as of 2nd January 2026). ==> fitView and graph.fitView(0);
+
 # Leanrings and Fails 
 
 
