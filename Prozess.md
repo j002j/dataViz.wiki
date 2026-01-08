@@ -28,6 +28,7 @@ _The Solution: Lifecycle Encapsulation_
 _**Point Cloud Architecture Overview**_
 _Initial Architecture (Fixed Geometry)_
 The point cloud was originally implemented as a deterministic geometric layout. Each point’s position was explicitly computed from its index and mapped to fixed (x, y) coordinates in a 2D grid. The Graph component acted purely as a renderer, visualizing precomputed positions. There were no relationships between points, no links, and no simulation step. As a result, the structure was static, predictable, and mathematically defined, but incapable of organic motion, relaxation, or interaction beyond rendering.
+
 _Current Architecture (Physics-Driven Graph)_
 The point cloud is now implemented as a force-directed graph system. Points are treated as particles with no predefined layout. They start from approximate initial positions. Structural relationships are encoded explicitly via links (edges) that define local neighborhood constraints (grid adjacency). A physics simulation (springs, repulsion, damping) resolves the final layout dynamically. The visual grid is an emergent result of these constraints rather than a direct geometric input. The Graph component now functions as both simulation engine and renderer, producing a stable but dynamic structure that supports motion, interaction, and scalability.
 
@@ -36,6 +37,13 @@ The point cloud is now implemented as a force-directed graph system. Points are 
 _current questions and bugs when displaying the demo_
 * the graph floats to the upper with (assuming its the (0,0)). this is bypassed by positioning the camera view. It is still no ideal and visually Perfect solution (as of 2nd January 2026). ==> fitView and graph.fitView(0);
 * the design of the point cloud: force-directed graph vs. deterministic geometric layout. What should the points represent? and how should the relate to each other? 
+
+# Notes on Performance 
+https://spite.github.io/rstats/
+https://github.com/mrdoob/stats.js
+* for viewing which Elements use how many resources (potential for optimization)
+
+
 
 # Leanrings and Fails 
 
