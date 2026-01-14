@@ -6,7 +6,7 @@
 
 # UI
 #### the Design 
-[Figma](https://www.figma.com/design/xWFdUtSlsngfeJKi33LZEx/Portfolio?node-id=0-1&t=JhhHZ7DehM6H0LSy-1)
+[Figma prototype and design](https://www.figma.com/design/xWFdUtSlsngfeJKi33LZEx/Portfolio?node-id=0-1&t=JhhHZ7DehM6H0LSy-1)
 #### **Library Versions & Notes**
 | Library | Version | Note |
 | :--- | :--- | :--- |
