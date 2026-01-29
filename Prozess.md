@@ -35,6 +35,8 @@ _Current Architecture (Physics-Driven Graph)_
 The point cloud is now implemented as a force-directed graph system. Points are treated as particles with no predefined layout. They start from approximate initial positions. Structural relationships are encoded explicitly via links (edges) that define local neighborhood constraints (grid adjacency). A physics simulation (springs, repulsion, damping) resolves the final layout dynamically. The visual grid is an emergent result of these constraints rather than a direct geometric input. The Graph component now functions as both simulation engine and renderer, producing a stable but dynamic structure that supports motion, interaction, and scalability.
 
  
+## Swithcing to Embedding Atlas
+Es sollen nicht nur Punkte im Raum anzeigt werden, sondern dass die semantische Beziehung (Vektoren/Embeddings) und die Skalierbarkeit stehen im Vordergrund.
 
 _current questions and bugs when displaying the demo_
 * the graph floats to the upper with (assuming its the (0,0)). this is bypassed by positioning the camera view. It is still no ideal and visually Perfect solution (as of 2nd January 2026). ==> fitView and graph.fitView(0);
