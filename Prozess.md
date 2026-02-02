@@ -89,5 +89,11 @@ https://github.com/mrdoob/stats.js
 
 
 # Leanrings and Fails 
+## Database
+At first the Idea was to implement a pipeline that does the download and processing pipeline and writes the information to a postgres database inside of a docker image, however this turned out to be too complex for the rapid iterations that we were going through while creating the pipeline itself, therefore we pivoted to using sqlite3, which writes a `.db` file instead of the network based postgres process. For the final deployment we will have to look into a docker deployable solution.
+
+## Optimizations
+Throughout the development process of the backend pipelines we iterated through different methods of handleing the images, based on the hardware available. We had access to a few different systems, varying form a server with several GTX 1060 TI gpus, to PCs with RTX 4060 and even a high end server with dual RTX A4000 GPUs. On each system we had to implement different optimization tools, depending on the GPU architecture and system architecture, which caused problems in the database such as some filepaths being written for windows (eg. `D:\cropped_people\` vs `cropped_people/`) which made us have to clean up the database afterwards to get it all fitting.
+
 
 
