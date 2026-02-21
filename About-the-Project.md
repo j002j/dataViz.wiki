@@ -15,6 +15,12 @@ This project aims at taking a meme, a fun and relatable topic, to the next step 
 
 # Inspiration and Motivation
 The Main inspiration are the starerkit memes like:
+<img width="490" height="495" alt="image" src="https://github.com/user-attachments/assets/d416028e-aa38-44a0-a419-069468aa0f32" />
+[source](https://www.instagram.com/p/CjIG-0EKhWb/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==)
+
+
+<img width="587" height="578" alt="image" src="https://github.com/user-attachments/assets/5d173087-a387-4e79-a113-3fcf6be0efdd" />
+[source](https://www.buzzfeed.com/briangalindo/100-memes-thatll-have-90s-kids-saying-please-take-me-back?sub=4482679_10667616&epik=dj0yJnU9aWlFTmgycDlSZi1yX25mTTllSklhTlRyZkdwWS1YdWsmcD0wJm49VGdhcU1wUHBPVTBCZzF6X0l3VVhoUSZ0PUFBQUFBR21acFdz)
 
 
 # Literature, Sources and related Links 
