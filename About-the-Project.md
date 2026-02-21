@@ -8,3 +8,6 @@ The project combines/uses:
 - Data-driven storytelling, where each Starterkit visualizes fashion trends emerging from real-world data
 
 In short: Starterkits turns everyday street fashion into structured, analyzable cultural data by blending meme logic, fashion sociology, and data science.
+
+
+# Inspiration and Motivation
