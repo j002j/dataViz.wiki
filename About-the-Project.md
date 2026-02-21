@@ -33,14 +33,15 @@ The Main inspiration are the starerkit memes like:
 
 
 <img width="550" height="596" alt="image" src="https://github.com/user-attachments/assets/5084cf98-2046-4058-bb73-060de4eda74c" />
+
 Kunal Anand, Looks del.icio.us, 2008 in Lima (2011) p. 63
 
-
-
 <img width="455" height="456" alt="image" src="https://github.com/user-attachments/assets/c850e289-9ad5-48ae-87ed-f1bff7c38865" />
+
 Aaron Siegel Research Chronology 2 2006 in Lima (2011) p. 107
 
 <img width="530" height="531" alt="image" src="https://github.com/user-attachments/assets/9643d33a-3826-4499-bac6-b7876de4d02f" />
+
 Barrett Lyon Opte Project 2003 in Lima (2011) p. 119
 
  
