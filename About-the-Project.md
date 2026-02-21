@@ -14,6 +14,17 @@ In short: Starterkits turns everyday street fashion into structured, analyzable 
 This project aims at taking a meme, a fun and relatable topic, to the next step and recreate it but data driven. This not only makes it an interesting accessible research topic for us coders but it should also make data driven approaches more accessible and interesting to a larger target audience. Thus this project aims at two central groups: younger generation as memes are more popular amongst them, and people interests in data and visualizations. The final visualization can be rather demanding, if people haven't been dealt with these types of visualizations. It might take some time to explore and interact with the website. 
 
 # Inspiration and Motivation
-The Main inspiration are the starerkit memes like: 
+The Main inspiration are the starerkit memes like:
+
+
+# Literature, Sources and related Links 
+[Embedding Atlas](https://apple.github.io/embedding-atlas/demo/#?1VXLrpswEP2VyuqSIiA8QrZVu+qi1e2uuooccLlujY3M5EEj/r0zBm6cbFKpyuJuEJ4Zn3PmYfvMDsL20mi2YVEYr8KIBQxkK3rgbcc2cZFnWZqVcRJmURyw6oVb6NnmzGL6wNAJ3CnanahrqRu3GRTZPnm2mgOn8BPaO2t+iQqQcntC13BtGghBnACttegrKzsys3EMWOIRdlbUsuIgeo/x6duXd18vDtyy8rYA32HUJfr7vK6M2rcaU/oxu8i012BJCio7SF2R0ZeDDiM19C5COveBWylgmAJlo/kcuLXmuJW6FqcJzs/9Ku9n1Jt6ep2ID50y4Im+KFtK+lMKVXseqlR2D8ZP6wbn1UVAuQNaNi0pKz7gzGDBzqzl9je6dtyivYeBAglLqY9GGYuu9xTiFp95LagpQlfGzcU0EB71RDC6oTgz3jRWNNjKJQuUNAY3nEgFwvHMf/+J/4xpCDU1hYJ2dt+/0M8FFUGpNkdZNwKmMsy17iuuROgW7qRoLdQUH1yOyowTamNbruQfiuUAVu72TsqwVBiRoyBGQcYNnZvQE44JDUpx1Zh5BB/WF4f/uLbch38jXVnfO3feJXFz7BYP5VD6zb26Px7VYY/kYW3+V4430etxfgmfwD01m/k5PEhx7IyFOfk0LKOijIu0LLM0SVa5y5useZ5mRZGu03gVlcEkm22iMCqSMsvKNE3yYpWv1wkVncSYPT2JSvbAlvUr9zj+BQ== )
+[nomic atlas](https://atlas.nomic.ai/data/zacrafidi/reddit-communities/map)
+[Selfiecity](https://selfiecity.net/)
+[NYC's urban Textscape](https://pudding.cool/2025/07/street-view/)
+Manuel Lima (2011): Visual Complexity: Mapping Patterns of Information (history of information and data visualization and guide to today's innovative applications). Princeton Architectural Press, New York.
+
+
+ 
  
  
