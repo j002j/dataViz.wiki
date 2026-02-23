@@ -104,7 +104,7 @@ EmbeddingView (Embedding Atlas)
 **_+page.svelte_ Landing Page**
 A two-section layout. A tall hero section (120vh) shows a tiling animated GIF that bleeds past the viewport fold on scroll. Below it, a full-viewport dark menu presents two navigation buttons. Typography and widths are fully fluid using CSS `clamp()` and `min()`.
 
-**_StarterKitLayout.svelte _Layout **of the main section on the app **
+**_StarterKitLayout.svelte _Layout **of the main section on the app
 Used on the `/globe` route. Provides:
 - Top navigation bar with brand name and ITEMS / KITS tab switchers
 - Left collapsible filter panel (slides open/closed)
