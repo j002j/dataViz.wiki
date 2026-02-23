@@ -41,6 +41,28 @@ This script uses [detectron2](https://github.com/facebookresearch/detectron2) an
 Relevant scripts: `generate_feature_matrices.py`
 This script uses the information of both `person_detected` and `clothing_item_detected` in `pipeline.db`. It uses a Deep Autoencoder to compress the input (columns in `clothing_item_detected` as a high dimensional vector) into a 2D latent space. This is then saved as a `.csv` for later use. 
 
+_`item_feature_matrix.csv`_
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | Integer | Unique item identifier |
+| `category` | Integer | Item category code (1-indexed) |
+| `image_id` | Long integer | Source image identifier |
+| `crop_path` | String | Relative path to cropped image |
+| `x` | Float | Pre-computed embedding x-coordinate |
+| `y` | Float | Pre-computed embedding y-coordinate |
+
+_4.2 `outfit_feature_matrix.csv`_
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | Integer | Unique outfit identifier |
+| `x` | Float | Pre-computed embedding x-coordinate |
+| `y` | Float | Pre-computed embedding y-coordinate |
+| `image_id` | Long integer | Source image identifier |
+| `crop_path` | String | **Absolute** path to cropped image (see known issues) |
+| `category_list` | Integer array | List of item category codes in this outfit |
+
 ### 6. Preparing feature matrix for frontend
 
 # Frontend & UI
@@ -50,36 +72,65 @@ This script uses the information of both `person_detected` and `clothing_item_de
 | Library | Version | Note |
 | :--- | :--- | :--- |
 | `svelte` | 5.46.0 | Uses the new Snippet/Children pattern in layouts. |
-| `@cosmos.gl/graph` | 2.6.2 | Requires a `div` container (not just a `canvas`). Uses `Float32Array` for GPU performance. |
+| Tailwind CSS + custom app.css | | Styling | 
+| formerly: `@cosmos.gl/graph` | 2.6.2 | Requires a `div` container (not just a `canvas`). Uses `Float32Array` for GPU performance. |
+| currenrly: Embedding Atlas (`embedding-atlas/svelte`) | | Visualizations: WebGPU-accelerated and provides built-in tooltip and selection callbacks | 
 | `vite` | 6.4.1 | Handles the import analysis for the visualization. |
+| Python (`generate_feature_matrica.py`) | | pre-processing: Offline script that generates embeddings and produces the coordinate CSVs | 
+| .csv files | | processed datapoints for vizualization | 
+|app.py | | Flask server, exposes `/api/items` and `/api/outfits` | 
 
-#### Tests with Demos form Cosmos.gl
-Initially we added a demo point cloud (1000x1000) from the deep cosmos.gl website for testing the setup. cosmos.gl uses js which had to be adapted to the lifecycle and architecture of Svelte. Because Cosmos.gl is written in "Vanilla" JavaScript, it follows an Imperative approach, while Svelte follows a Declarative approach.
-* The Cosmos Approach (Imperative): The library manually creates HTML elements (using document.createElement) and manages the DOM directly. It expects the "stage" to be ready the moment the script runs.
-* The Svelte Approach (Declarative/Lifecycle-based): Svelte manages the DOM for us. Components exist in a "Lifecycle" where the script often runs before the HTML is actually rendered on the screen.
 
-_The Problem: Timing & DOM Access_
-Thus the *problem* lies in Cosmos trying to access the DOM (the div) immediately upon script execution. But in SvelteKit, the DOM isn't ready until the component "mounts" (Hence the method OnMount). Attempting to initialize the graph here results in a null reference error.
+#### Workflow
+```
+generate_feature_matrica.py
+        ↓ (produces CSVs with x/y coords)
+app.py  →  /api/items  /api/outfits
+        ↓ (JSON)
+SvelteKit frontend
+        ↓ (converts to typed arrays)
+EmbeddingView (Embedding Atlas)
+```
 
-_The Solution: Lifecycle Encapsulation_
-1. onMount Hook: We encapsulated the new Graph() logic inside Svelte's onMount function. This ensures the library only initializes once the browser has fully rendered the container div and handed the reference to our script.
-2. bind:this: Instead of searching the DOM for an ID (like the demo does with JS), we used Svelte’s bind:this={containerElement} to pass the specific element directly to the engine.
-3. Memory Management: For performance and stability, we implemented the "Unmount" pattern. By returning a function inside onMount, we call graph.destroy() when the user leaves the page. This prevents "memory leaks" (where the engine keeps running in the background), ensuring the GPU is cleared during navigation.
 
-_**Point Cloud Architecture Overview**_
-_Initial Architecture (Fixed Geometry)_
-The point cloud was originally implemented as a deterministic geometric layout. Each point’s position was explicitly computed from its index and mapped to fixed (x, y) coordinates in a 2D grid. The Graph component acted purely as a renderer, visualizing precomputed positions. There were no relationships between points, no links, and no simulation step. As a result, the structure was static, predictable, and mathematically defined, but incapable of organic motion, relaxation, or interaction beyond rendering.
+####  UI Components & Design System
 
-_Current Architecture (Physics-Driven Graph)_
-The point cloud is now implemented as a force-directed graph system. Points are treated as particles with no predefined layout. They start from approximate initial positions. Structural relationships are encoded explicitly via links (edges) that define local neighborhood constraints (grid adjacency). A physics simulation (springs, repulsion, damping) resolves the final layout dynamically. The visual grid is an emergent result of these constraints rather than a direct geometric input. The Graph component now functions as both simulation engine and renderer, producing a stable but dynamic structure that supports motion, interaction, and scalability.
+**`+page.svelte` Landing Page**
+A two-section layout. A tall hero section (120vh) shows a tiling animated GIF that bleeds past the viewport fold on scroll. Below it, a full-viewport dark menu presents two navigation buttons. Typography and widths are fully fluid using CSS `clamp()` and `min()`.
 
- 
-## Swithcing to Embedding Atlas
-Es sollen nicht nur Punkte im Raum anzeigt werden, sondern dass die semantische Beziehung (Vektoren/Embeddings) und die Skalierbarkeit stehen im Vordergrund.
+**`StarterKitLayout.svelte` Layout of the main section on the app **
+Used on the `/globe` route. Provides:
+- Top navigation bar with brand name and ITEMS / KITS tab switchers
+- Left collapsible filter panel (slides open/closed)
+- Bottom collapsible stats panel (slides open/closed)
+- Central canvas area housing the `EmbeddingView` point cloud
 
-_current questions and bugs when displaying the demo_
-* the graph floats to the upper with (assuming its the (0,0)). this is bypassed by positioning the camera view. It is still no ideal and visually Perfect solution (as of 2nd January 2026). ==> fitView and graph.fitView(0);
-* the design of the point cloud: force-directed graph vs. deterministic geometric layout. What should the points represent? and how should the relate to each other? 
+**`EmbeddingView.svelte` Point Cloud**
+Wraps Embedding Atlas. Handles data fetching, typed array conversion, and forwards `onTooltip` and `onSelect` events to the parent layout via callbacks.
+
+
+## 5. Migration: cosmos.gl → Embedding Atlas
+
+The original renderer (cosmos.gl) was replaced with Embedding Atlas to gain:
+
+- while cosmos.gl offers high-performance graph rendering, embedding atlas offers Semantic data exploration
+- embedding atlas is specifically optimized for high-dimensional embeddings
+- **WebGPU-accelerated** rendering for large datasets
+- **Built-in tooltip support** which eliminates the need for custom DOM management
+- **A cleaner selection API** with `onSelect` / `onHover` callbacks
+- Better alignment with the project's goal of exploring relationships and embeddings. Instead of plain positioning on x, y coordinates 
+
+#### 1st test: Cosmos.gl + Fixed Geometry
+The first implementation used cosmos.gl with a deterministic geometric layout where each point's position was explicitly computed from its index and mapped to fixed `(x, y)` coordinates in a 2D grid. There was no mapping of relationships between points hence it didn't capture the projects goal as there was no real meaning to proximity between points. It worked as a renderer proof-of-concept, but wasn't capable of representing semantic relationships.
+
+#### 2nd test: Pysics-Driven Graph
+After the static layout, the point cloud was rebuilt as a force-directed graph where points treated as particles with spring physics. The grid structure emerged from link constraints rather than being directly encoded. This made the visualization feel more alive but introduced new questions: what should the points actually represent, and how should their relationships be encoded? The visual grid was an emergent side effect of physics constraints, not a meaningful semantic layout. The data was used straight for m the data base and was not pre-processed in any way. This also made it more difficult to depict meaningful relationships.
+
+#### 3rd test: Switching to Embedding Atlas
+Resulting from the question above (2nd test), the final visualization goal became clear: semantic relationships and scalability matter more than physics or geometric aesthetics. So we switched to Embedding Atlas and used pre-computed UMAP/t-SNE embeddings which already encode the meaningful structure which then the renderer just needs to display. 
+
+____________________________________________________
+
 
 # Notes on Performance 
 https://spite.github.io/rstats/
@@ -94,6 +145,15 @@ At first the Idea was to implement a pipeline that does the download and process
 
 ## Optimizations
 Throughout the development process of the backend pipelines we iterated through different methods of handleing the images, based on the hardware available. We had access to a few different systems, varying form a server with several GTX 1060 TI gpus, to PCs with RTX 4060 and even a high end server with dual RTX A4000 GPUs. On each system we had to implement different optimization tools, depending on the GPU architecture and system architecture, which caused problems in the database such as some filepaths being written for windows (eg. `D:\cropped_people\` vs `cropped_people/`) which made us have to clean up the database afterwards to get it all fitting.
+
+## UI 
+Each test phase ha their own learnings and fail:
+_1st test: Cosmos.gl + Fixed Geometry_:
+The Svelte timing problem: cosmos.gl's demo code uses `document.createElement` and expects the DOM to be ready on script execution. Pasting that into a Svelte component caused immediate null reference errors. The fix was learning to respect Svelte's lifecycle: wrapping everything in _onMount_, using _bind:this_ for the container reference, and returning _graph.destroy()_ for cleanup on unmount. This was a good early lesson in the difference between imperative (cosmos.gl) and declarative (Svelte) approaches.
+
+_2nd test: Pysics-Driven Graph_
+The camera positioning issue (fitView / graph.fitView(0)) was an ongoing issue. The graph kept floating to the upper corner (likely due to the origin being at (0,0)). The workaround was repositioning the camera on init. This helped, but never fully solved the problem to satisfactory level for the final users. 
+
 
 
 
