@@ -84,28 +84,34 @@ _4.2 `outfit_feature_matrix.csv`_
 #### Workflow
 ```
 generate_feature_matrica.py
+
         ↓ (produces CSVs with x/y coords)
+
 app.py  →  /api/items  /api/outfits
+
         ↓ (JSON)
+
 SvelteKit frontend
+
         ↓ (converts to typed arrays)
+
 EmbeddingView (Embedding Atlas)
 ```
 
 
 ####  UI Components & Design System
 
-**`+page.svelte` Landing Page**
+**_+page.svelte_ Landing Page**
 A two-section layout. A tall hero section (120vh) shows a tiling animated GIF that bleeds past the viewport fold on scroll. Below it, a full-viewport dark menu presents two navigation buttons. Typography and widths are fully fluid using CSS `clamp()` and `min()`.
 
-**`StarterKitLayout.svelte` Layout of the main section on the app **
+**_StarterKitLayout.svelte _Layout **of the main section on the app **
 Used on the `/globe` route. Provides:
 - Top navigation bar with brand name and ITEMS / KITS tab switchers
 - Left collapsible filter panel (slides open/closed)
 - Bottom collapsible stats panel (slides open/closed)
 - Central canvas area housing the `EmbeddingView` point cloud
 
-**`EmbeddingView.svelte` Point Cloud**
+**_EmbeddingView.svelte _Point Cloud**
 Wraps Embedding Atlas. Handles data fetching, typed array conversion, and forwards `onTooltip` and `onSelect` events to the parent layout via callbacks.
 
 
@@ -148,6 +154,7 @@ Throughout the development process of the backend pipelines we iterated through 
 
 ## UI 
 Each test phase ha their own learnings and fail:
+
 _1st test: Cosmos.gl + Fixed Geometry_:
 The Svelte timing problem: cosmos.gl's demo code uses `document.createElement` and expects the DOM to be ready on script execution. Pasting that into a Svelte component caused immediate null reference errors. The fix was learning to respect Svelte's lifecycle: wrapping everything in _onMount_, using _bind:this_ for the container reference, and returning _graph.destroy()_ for cleanup on unmount. This was a good early lesson in the difference between imperative (cosmos.gl) and declarative (Svelte) approaches.
 
