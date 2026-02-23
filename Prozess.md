@@ -153,7 +153,9 @@ At first the Idea was to implement a pipeline that does the download and process
 Throughout the development process of the backend pipelines we iterated through different methods of handleing the images, based on the hardware available. We had access to a few different systems, varying form a server with several GTX 1060 TI gpus, to PCs with RTX 4060 and even a high end server with dual RTX A4000 GPUs. On each system we had to implement different optimization tools, depending on the GPU architecture and system architecture, which caused problems in the database such as some filepaths being written for windows (eg. `D:\cropped_people\` vs `cropped_people/`) which made us have to clean up the database afterwards to get it all fitting.
 
 ## UI 
-Each test phase ha their own learnings and fail:
+Each test phase has their own learnings and fail:
+
+the Figma prototype: tis was an iterative process and needed regular adjustments and feedback to rework the design and incorporate the feedback given. 
 
 _1st test: Cosmos.gl + Fixed Geometry_:
 The Svelte timing problem: cosmos.gl's demo code uses `document.createElement` and expects the DOM to be ready on script execution. Pasting that into a Svelte component caused immediate null reference errors. The fix was learning to respect Svelte's lifecycle: wrapping everything in _onMount_, using _bind:this_ for the container reference, and returning _graph.destroy()_ for cleanup on unmount. This was a good early lesson in the difference between imperative (cosmos.gl) and declarative (Svelte) approaches.
