@@ -37,6 +37,22 @@ This script uses [YOLOv8](https://yolov8.com/) to detect pedestrians in the down
 ### 4. Analyzing outfits
 Relevant scripts: `run_clothing_analysis.py`
 This script uses [detectron2](https://github.com/facebookresearch/detectron2) and a model trained using the [deepfashion2](https://github.com/switchablenorms/DeepFashion2) to analyze the articles of clothing the people in the cropped images are wearing. The pipeline extract information on the type of clothing, the color and texture of each item. This information is then handed over to the table `clothing_item_detected` in `pipeline.db`.
+
+category_id: a number which corresponds to the category name. In category_id, 
+* 1 represents short sleeve top, 
+* 2 represents long sleeve top, 
+* 3 represents short sleeve outwear, 
+* 4 represents long sleeve outwear, 
+* 5 represents vest, 
+* 6 represents sling, 
+* 7 represents shorts, 
+* 8 represents trousers, 
+* 9 represents skirt, 
+* 10 represents short sleeve dress, 
+* 11 represents long sleeve dress, 
+* 12 represents vest dress 
+* 13 represents sling dress
+
 ### 5. Generating feature matrix
 Relevant scripts: `generate_feature_matrices.py`
 This script uses the information of both `person_detected` and `clothing_item_detected` in `pipeline.db`. It uses a Deep Autoencoder to compress the input (columns in `clothing_item_detected` as a high dimensional vector) into a 2D latent space. This is then saved as a `.csv` for later use. 
