@@ -1,4 +1,38 @@
 
+# Frontend & UI
+#### the Design 
+[Figma prototype and design](https://www.figma.com/design/xWFdUtSlsngfeJKi33LZEx/Portfolio?node-id=0-1&t=JhhHZ7DehM6H0LSy-1)
+#### **Library Versions & Notes**
+| Library | Version | Note |
+| :--- | :--- | :--- |
+| `svelte` | 5.46.0 | Uses the new Snippet/Children pattern in layouts. |
+| Tailwind CSS + custom app.css | | Styling | 
+| formerly: `@cosmos.gl/graph` | 2.6.2 | Requires a `div` container (not just a `canvas`). Uses `Float32Array` for GPU performance. |
+| currenrly: Embedding Atlas (`embedding-atlas/svelte`) | | Visualizations: WebGPU-accelerated and provides built-in tooltip and selection callbacks | 
+| `vite` | 6.4.1 | Handles the import analysis for the visualization. |
+| Python (`generate_feature_matrica.py`) | | pre-processing: Offline script that generates embeddings and produces the coordinate CSVs | 
+| .csv files | | processed datapoints for vizualization | 
+|app.py | | Flask server, exposes `/api/items` and `/api/outfits` | 
+
+
+#### Workflow
+```
+generate_feature_matrica.py
+
+        ↓ (produces CSVs with x/y coords)
+
+app.py  →  /api/items  /api/outfits
+
+        ↓ (JSON)
+
+SvelteKit frontend
+
+        ↓ (converts to typed arrays)
+
+EmbeddingView (Embedding Atlas)
+```
+
+
 ####  UI Components & Design System
 
 **_+page.svelte_ Landing Page**
