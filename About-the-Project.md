@@ -30,7 +30,7 @@ The Main inspiration are the starerkit memes like:
 * [Selfiecity](https://selfiecity.net/)
 * [NYC's urban Textscape](https://pudding.cool/2025/07/street-view/)
 * Manuel Lima (2011): Visual Complexity: Mapping Patterns of Information (history of information and data visualization and guide to today's innovative applications). Princeton Architectural Press, New York.
-
+* [Ren, D. etc. al. (2025): EMBEDDING ATLAS: Low-Friction, Interactive Embedding Visualization.](https://arxiv.org/pdf/2505.06386)
 
 <img width="550" height="596" alt="image" src="https://github.com/user-attachments/assets/5084cf98-2046-4058-bb73-060de4eda74c" />
 
