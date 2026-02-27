@@ -1,13 +1,27 @@
-[TITLE]
+STARTERKIT
 
-This Project [TITLE] is a data visualization and analysis project that uses real-world street imagery to explore cultural fashion patterns across cities and time world wide. Inspried by the meme Starterkits we aim at creating data-driven starterkits that represent various areas. By applying computer vision to open-source street images, we detect clothing types and attributes, then group common combinations into "Starterkits" (most common outfits typical for specific neighbourhoods, cities, and years). 
+This Project STARTERKIT is a data visualization and analysis project that uses real-world street imagery to explore cultural fashion patterns across cities and time world wide. Inspried by the meme Starterkits we aim at creating data-driven starterkits that represent various areas. By applying computer vision to open-source street images, we detect clothing types and attributes, then group common combinations into "Starterkits" (most common outfits typical for specific neighbourhoods, cities, and years). 
 
 The project combines/uses:
 - Computer vision on open-source street images
 - Relational database modeling to organize images, categories, and clothing subtypes
 - Data-driven storytelling, where each Starterkit visualizes fashion trends emerging from real-world data
 
-In short: Starterkits turns everyday street fashion into structured, analyzable cultural data by blending meme logic, fashion sociology, and data science.
+This project sits at the intersection of meme culture, fashion research and data visualization. We take the familiar starter kit-memes (a collage that defines a subculture through a handful of itemsand lifestyle choices) and ask what happens if you build it from actual street data instead of curated moodboards.​
+Our work is inspired by:
+* Starter kit memes, which compress the essence of a scene, city or stereotype into a small collage of recognizable items/lifestyle choices
+* Interactive data visualization and embedding tools that use point clouds to map semantic similarity in high-dimensional spaces
+
+Where many projects either stay in the meme space (fun but anecdotal) or in the abstract data space (precise but hard to relate to), STARTERKIT tries to bridge the two. Each dot represents a real street photo. In STARTERKITS users see both, data and an outfit/clothing item. 
+
+Compared to existing data visualization collections or fashion dashboards that focus on charts and aggregates, our point-cloud approach foregrounds individual looks while still revealing global patterns over cities and time. 
+Instead of delivering a fixed conclusion (“this is the trend” or “this is the main takeaway”), STARTERKIT gives visitors an interface and filters to explore the dataset and the fashion items. Thus they can form their own reading of the culture/subcultures: which kits define a neighbourhood and how does styles cluster,
+* which items are people wearing?
+* which kits define a neighbourhood
+* what colours do people  from that time and space choose?
+* how do these elements together create an outfits?
+
+In short: _STARTERKIT turns everyday street fashion into structured, analyzable cultural data by blending meme logic, fashion sociology, and data science._
 
 
 # Target Audience 
