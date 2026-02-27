@@ -37,7 +37,7 @@ The Main inspiration are the starerkit memes like:
 
 <img width="587" height="578" alt="image" src="https://github.com/user-attachments/assets/5d173087-a387-4e79-a113-3fcf6be0efdd" />
 
-[source](https://www.buzzfeed.com/briangalindo/100-memes-thatll-have-90s-kids-saying-please-take-me-back?sub=4482679_10667616&epik=dj0yJnU9aWlFTmgycDlSZi1yX25mTTllSklhTlRyZkdwWS1YdWsmcD0wJm49VGdhcU1wUHBPVTBCZzF6X0l3VVhoUSZ0PUFBQUFBR21acFdz))
+[source](https://www.buzzfeed.com/briangalindo/100-memes-thatll-have-90s-kids-saying-please-take-me-back?sub=4482679_10667616&epik=dj0yJnU9aWlFTmgycDlSZi1yX25mTTllSklhTlRyZkdwWS1YdWsmcD0wJm49VGdhcU1wUHBPVTBCZzF6X0l3VVhoUSZ0PUFBQUFBR21acFdz)
 
 
 # Literature, Sources and related Works 
