@@ -160,5 +160,8 @@ Choosing SvelteKit improves the performance due to its rendering model. The page
 
 One key decision was to avoid making the large datasets deeply reactive. Using Svelte’s $state (or deeply reactive stores) on big arrays would cause Svelte to track changes on every element and property, leading to freezes in the browser when many points are rendered. Instead, we store the large collections (rawData, filteredData) as plain arrays and only use reactive state for small, scalar values and lightweight UI flags. This keeps reactivity focused on what actually changes in the interface, not on the full data volume.
 
+The following tools are used to identify resource-heavy elements and optimize the visualization:
+[rStats](https://spite.github.io/rstats/)
+[stats.js](https://github.com/mrdoob/stats.js)
 
 
