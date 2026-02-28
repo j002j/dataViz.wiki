@@ -9,6 +9,8 @@ The repositopry can be found here: [dataviz_backed](https://github.com/a-rabanus
 * [Nominatim API](https://nominatim.org/release-docs/develop/api/Overview/)
 * [Mapillary API](https://www.mapillary.com/developer/api-documentation)
 * [Data base schema](https://mermaid.live/edit#pako:eNqNVltvokAY_SuTedZGuwItb16oNbsW49JkuzEhAzPCZGGGjENSa_3vO1xFilqf4Lue78z5Rg7Q55hAExIxoygQKN4wAKYL5w18fvb7_ABerMX8eWK_rp9tewZMEKJdO2SxHM8t5fI5k4iy3H-ediVw-st2nhcvc3c6dqy5va6r1o7frxPnbWWdehdlyrAYJTSKkNi7mEjiS8rZ7hTa6a0arO3Vypq5FapEcJz65GbexJ69uavx2nEnE_tP1etSVnuahWMtT_hatS4EC7IlgjCfYNfbf4-0MtNHkgRc0A9yTnbF6eWGlBUpN1lUQmggzJmoBXLIngCgTAKfyr1LMVj9LGw7KSgLAEMxKQ0-Yoxg4HEeEcRAYfU8_g4keZfluy-IGgm7SIKZmt1ZLK3cc_wqukZzRmgQejwVIee4iaKJ7OmbyC4CaSOugJ0024BEYxSQW1A6sbdwbmlE3ATJsLBihUrSmKijT2QqcoQ1jq6DbGK6hAacdVSz8yRRlbPWp3Als4AyFLnVaNcBgYKkiCuNKhygYVNMpwyrVq7i0q3qgla95hEUrg071vI7W-6mDkvsnfzfYLeu3lrbRnmP472KF9LNdHC7fhZVGNQwUXYzbinOFqkpno59b04UcRlmZJXL3rVmksriqMqKXy6Crnq71JP75KtIu_q1xipTO2fI75iuflSS-Apj3fQ-fRfZpdFayH0ecdF5Ig2BIqmCvVQWV-QR9mAgKIbmFkU70oMxETHK3mE-5gbKkKjLBJrqESPxbwOVUlVSgthfzmNoSpGqNMHTIKxe0iQTevmnXEcQhomYqu2Q0NTyAtA8wHdo6sbdyNCGo9GjNlQ_Xe_BPTT794PhnfEw0IxHzdCNB-Ph2IMfecvh3VDThvpgoD-OdE3_Ydz3IMFUcrEsvgjyD4Pjf8emqFY)
+* [UMAP: Uniform Manifold Approximation and Projection](https://umap-learn.readthedocs.io/en/latest/)](https://umap-learn.readthedocs.io/en/latest/)
+* [NVIDIA TensorRT](https://developer.nvidia.com/tensorrt)](https://developer.nvidia.com/tensorrt)
 
 # Backend Architecture
 
@@ -82,7 +84,9 @@ To streamline the download process and save drive space we looked at specific pe
 
 # Leanrings and Fails 
 ## Database
-At first the Idea was to implement a pipeline that does the download and processing pipeline and writes the information to a postgres database inside of a docker image, however this turned out to be too complex for the rapid iterations that we were going through while creating the pipeline itself, therefore we pivoted to using sqlite3, which writes a `.db` file instead of the network based postgres process. For the final deployment we will have to look into a docker deployable solution.
+Initial iterations explored Dockerized PostgreSQL, but this introduced network latency and complexity during rapid iteration. The system was pivoted to SQLite3 operating in WAL (Write-Ahead Logging) mode to support concurrent multi-threaded writes.
+
+Database fragmentation across multiple processing machines required a robust merge strategy. Standard Python iteration caused massive N+1 query bottlenecks. The solution utilized SQLite's `ATTACH DATABASE` command to execute an intra-engine relational merge. Natural key deduplication `(image_id, bbox_person)` was implemented within the SQL `LEFT JOIN` logic to safely map foreign keys across isolated environments without triggering `ON DELETE CASCADE` destruction.
 
 ## Optimizations
 Throughout the development process of the backend pipelines we iterated through different methods of handleing the images, based on the hardware available. We had access to a few different systems, varying form a server with several GTX 1060 TI gpus, to PCs with RTX 4060 and even a high end server with dual RTX A4000 GPUs. On each system we had to implement different optimization tools, depending on the GPU architecture and system architecture, which caused problems in the database such as some filepaths being written for windows (eg. `D:\cropped_people\` vs `cropped_people/`) which made us have to clean up the database afterwards to get it all fitting.
