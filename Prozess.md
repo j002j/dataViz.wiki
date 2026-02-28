@@ -18,6 +18,7 @@ Define API and client environment variables. Create a `.env` file in the project
 ```env
 MAPILLARY_TOKEN=<your_mapillary_api_token>
 USER_AGENT=<your_custom_user_agent_string>
+```
 # References
 * [DeepFashion2](https://github.com/switchablenorms/DeepFashion2)
 * [Detectron2](https://github.com/facebookresearch/detectron2)
