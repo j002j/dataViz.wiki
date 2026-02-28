@@ -75,7 +75,8 @@ Detailed setup instructions can be found in the README.md of [the repository](ht
 ---
 
 # Scanned Cities
-
+To streamline the download process and save drive space we looked at specific pedestrian points of interes (POIs). [These plots](https://github.com/j002j/dataViz/tree/main/static/assets/city_bbox_plots) show the POIs for the 55 cities that were scanned. Düsseldorf for example had these download bounding boxes based on the POIs.
+![Bounding Boxed Düsseldorf](https://github.com/j002j/dataViz/blob/main/static/assets/city_bbox_plots/hotspots_d%C3%BCsseldorf_nordrhein-westfalen_deutschland.png)
 
 ---
 
