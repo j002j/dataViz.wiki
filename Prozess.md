@@ -1,39 +1,11 @@
-# Setup
-1.  Initialize a Python virtual environment:
-    ```bash
-    python3 -m venv .venv
-    source .venv/bin/activate
-    ```
-2.  Install dependencies from `requirements.txt`. Specify the PyTorch CUDA 12.1 index for hardware acceleration:
-    ```bash
-    pip install -r requirements.txt --extra-index-url [https://download.pytorch.org/whl/cu121](https://download.pytorch.org/whl/cu121)
-    ```
-3.  Install Detectron2 from the repository source if it fails to resolve via PyPI:
-    ```bash
-    python -m pip install 'git+[https://github.com/facebookresearch/detectron2.git](https://github.com/facebookresearch/detectron2.git)'
-    ```
 
-## Configuration
-Define API and client environment variables. Create a `.env` file in the project root containing:
-```env
-MAPILLARY_TOKEN=<your_mapillary_api_token>
-USER_AGENT=<your_custom_user_agent_string>
-```
 # References
 * [DeepFashion2](https://github.com/switchablenorms/DeepFashion2)
 * [Detectron2](https://github.com/facebookresearch/detectron2)
 * [YOLOv8](https://yolov8.com/)
 * [Nominatim API](https://nominatim.org/release-docs/develop/api/Overview/)
 * [Mapillary API](https://www.mapillary.com/developer/api-documentation)
-
-# Backend & Preprocessing
-
-## Structure 
-
-[Data base schema](https://mermaid.live/edit#pako:eNqNVltvokAY_SuTedZGuwItb16oNbsW49JkuzEhAzPCZGGGjENSa_3vO1xFilqf4Lue78z5Rg7Q55hAExIxoygQKN4wAKYL5w18fvb7_ABerMX8eWK_rp9tewZMEKJdO2SxHM8t5fI5k4iy3H-ediVw-st2nhcvc3c6dqy5va6r1o7frxPnbWWdehdlyrAYJTSKkNi7mEjiS8rZ7hTa6a0arO3Vypq5FapEcJz65GbexJ69uavx2nEnE_tP1etSVnuahWMtT_hatS4EC7IlgjCfYNfbf4-0MtNHkgRc0A9yTnbF6eWGlBUpN1lUQmggzJmoBXLIngCgTAKfyr1LMVj9LGw7KSgLAEMxKQ0-Yoxg4HEeEcRAYfU8_g4keZfluy-IGgm7SIKZmt1ZLK3cc_wqukZzRmgQejwVIee4iaKJ7OmbyC4CaSOugJ0024BEYxSQW1A6sbdwbmlE3ATJsLBihUrSmKijT2QqcoQ1jq6DbGK6hAacdVSz8yRRlbPWp3Als4AyFLnVaNcBgYKkiCuNKhygYVNMpwyrVq7i0q3qgla95hEUrg071vI7W-6mDkvsnfzfYLeu3lrbRnmP472KF9LNdHC7fhZVGNQwUXYzbinOFqkpno59b04UcRlmZJXL3rVmksriqMqKXy6Crnq71JP75KtIu_q1xipTO2fI75iuflSS-Apj3fQ-fRfZpdFayH0ecdF5Ig2BIqmCvVQWV-QR9mAgKIbmFkU70oMxETHK3mE-5gbKkKjLBJrqESPxbwOVUlVSgthfzmNoSpGqNMHTIKxe0iQTevmnXEcQhomYqu2Q0NTyAtA8wHdo6sbdyNCGo9GjNlQ_Xe_BPTT794PhnfEw0IxHzdCNB-Ph2IMfecvh3VDThvpgoD-OdE3_Ydz3IMFUcrEsvgjyD4Pjf8emqFY)
-
-# Setup
-
+* [Data base schema](https://mermaid.live/edit#pako:eNqNVltvokAY_SuTedZGuwItb16oNbsW49JkuzEhAzPCZGGGjENSa_3vO1xFilqf4Lue78z5Rg7Q55hAExIxoygQKN4wAKYL5w18fvb7_ABerMX8eWK_rp9tewZMEKJdO2SxHM8t5fI5k4iy3H-ediVw-st2nhcvc3c6dqy5va6r1o7frxPnbWWdehdlyrAYJTSKkNi7mEjiS8rZ7hTa6a0arO3Vypq5FapEcJz65GbexJ69uavx2nEnE_tP1etSVnuahWMtT_hatS4EC7IlgjCfYNfbf4-0MtNHkgRc0A9yTnbF6eWGlBUpN1lUQmggzJmoBXLIngCgTAKfyr1LMVj9LGw7KSgLAEMxKQ0-Yoxg4HEeEcRAYfU8_g4keZfluy-IGgm7SIKZmt1ZLK3cc_wqukZzRmgQejwVIee4iaKJ7OmbyC4CaSOugJ0024BEYxSQW1A6sbdwbmlE3ATJsLBihUrSmKijT2QqcoQ1jq6DbGK6hAacdVSz8yRRlbPWp3Als4AyFLnVaNcBgYKkiCuNKhygYVNMpwyrVq7i0q3qgla95hEUrg071vI7W-6mDkvsnfzfYLeu3lrbRnmP472KF9LNdHC7fhZVGNQwUXYzbinOFqkpno59b04UcRlmZJXL3rVmksriqMqKXy6Crnq71JP75KtIu_q1xipTO2fI75iuflSS-Apj3fQ-fRfZpdFayH0ecdF5Ig2BIqmCvVQWV-QR9mAgKIbmFkU70oMxETHK3mE-5gbKkKjLBJrqESPxbwOVUlVSgthfzmNoSpGqNMHTIKxe0iQTevmnXEcQhomYqu2Q0NTyAtA8wHdo6sbdyNCGo9GjNlQ_Xe_BPTT794PhnfEw0IxHzdCNB-Ph2IMfecvh3VDThvpgoD-OdE3_Ydz3IMFUcrEsvgjyD4Pjf8emqFY)
 
 # Backend Architecture
 
@@ -92,6 +64,29 @@ Generates distinct environmental configurations (base, time, loc, time_loc) for 
 **Target Script:** `visualize_matrices.py`
 Consumes PyTorch autoencoder CSV outputs. Generates 8K resolution (7680x5760px) static scatter plots utilizing Matplotlib. Maps distributions via tab20 category indices or magma-scaled outfit item counts. Outputs encoded PNG renders to `data/feature_matrices`.
 
+---
+
+# Setup
+1.  Initialize a Python virtual environment:
+    ```bash
+    python3 -m venv .venv
+    source .venv/bin/activate
+    ```
+2.  Install dependencies from `requirements.txt`. Specify the PyTorch CUDA 12.1 index for hardware acceleration:
+    ```bash
+    pip install -r requirements.txt --extra-index-url [https://download.pytorch.org/whl/cu121](https://download.pytorch.org/whl/cu121)
+    ```
+3.  Install Detectron2 from the repository source if it fails to resolve via PyPI:
+    ```bash
+    python -m pip install 'git+[https://github.com/facebookresearch/detectron2.git](https://github.com/facebookresearch/detectron2.git)'
+    ```
+
+## Configuration
+Define API and client environment variables. Create a `.env` file in the project root containing:
+```env
+MAPILLARY_TOKEN=<your_mapillary_api_token>
+USER_AGENT=<your_custom_user_agent_string>
+```
 ---
 
 # Notes on Performance 
