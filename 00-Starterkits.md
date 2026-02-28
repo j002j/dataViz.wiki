@@ -10,8 +10,9 @@ This Project STARTERKIT is a data visualization and analysis project that uses r
 ---
 
 The project combines/uses:
-- Computer vision on open-source street images
-- Relational database modeling to organize images, categories, and clothing subtypes
+- High-throughput computer vision pipeline (YOLOv8 TensorRT & Detectron2 Mask/Keypoint R-CNN) on Mapillary imagery
+- Relational database modeling (SQLite WAL) to organize images, spatial metadata, and clothing anatomy constraints
+- Dimensionality reduction (32D Autoencoder bottleneck + UMAP projection) to cluster garments and outfits
 - Data-driven storytelling, where each Starterkit visualizes fashion trends emerging from real-world data
 
 This project sits at the intersection of meme culture, fashion research and data visualization. We take the familiar starter kit-memes (a collage that defines a subculture through a handful of itemsand lifestyle choices) and ask what happens if you build it from actual street data instead of curated moodboards.​
