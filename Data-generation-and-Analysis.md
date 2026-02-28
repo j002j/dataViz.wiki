@@ -1,3 +1,6 @@
+# The Repository
+The data generation process was done in a separate project repository to avoid dependency problems.
+The repositopry can be found here: [dataviz_backed](https://github.com/a-rabanus/dataviz_backend)
 
 # References
 * [DeepFashion2](https://github.com/switchablenorms/DeepFashion2)
@@ -67,32 +70,12 @@ Consumes PyTorch autoencoder CSV outputs. Generates 8K resolution (7680x5760px) 
 ---
 
 # Setup
-1.  Initialize a Python virtual environment:
-    ```bash
-    python3 -m venv .venv
-    source .venv/bin/activate
-    ```
-2.  Install dependencies from `requirements.txt`. Specify the PyTorch CUDA 12.1 index for hardware acceleration:
-    ```bash
-    pip install -r requirements.txt --extra-index-url [https://download.pytorch.org/whl/cu121](https://download.pytorch.org/whl/cu121)
-    ```
-3.  Install Detectron2 from the repository source if it fails to resolve via PyPI:
-    ```bash
-    python -m pip install 'git+[https://github.com/facebookresearch/detectron2.git](https://github.com/facebookresearch/detectron2.git)'
-    ```
+Detailed setup instructions can be found in the README.md of [the repository](https://github.com/a-rabanus/dataviz_backend).
 
-## Configuration
-Define API and client environment variables. Create a `.env` file in the project root containing:
-```env
-MAPILLARY_TOKEN=<your_mapillary_api_token>
-USER_AGENT=<your_custom_user_agent_string>
-```
 ---
 
-# Notes on Performance 
-https://spite.github.io/rstats/
-https://github.com/mrdoob/stats.js
-* for viewing which Elements use how many resources (potential for optimization)
+# Scanned Cities
+
 
 ---
 
